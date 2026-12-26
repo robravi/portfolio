@@ -16,6 +16,14 @@ export type ArchCell = {
   accent?: boolean;
 };
 
+export type DesignStory = {
+  note: string;
+  /** Screenshots under /public/work, all 16:10. */
+  shots: { src: string; alt: string; label: string; caption: string; accent?: boolean }[];
+  changes: { title: string; problem: string; change: string }[];
+  states: { title: string; body: string }[];
+};
+
 export type CaseStudy = {
   eyebrow: string;
   headline: [string, string]; // two display lines; second is outlined
@@ -23,13 +31,12 @@ export type CaseStudy = {
   facts: { label: string; value: string; accent?: boolean }[];
   captureAlt: string;
   problem: string[];
+  design?: DesignStory;
   decisions: Decision[];
   architecture: ArchCell[];
   bug?: {
     title: string;
     body: string[];
-    before: string;
-    after: string;
   };
   results: { value: string; label: string; accent?: boolean }[];
 };
@@ -39,7 +46,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     eyebrow: "Case study 01 · Personal project · 2026",
     headline: ["Chronos", "3D"],
     intro:
-      "A watch configurator where every model is generated procedurally in the browser and priced by a server-authoritative .NET API. Built to prove I can own a product end to end: rendering, API, infra, QA.",
+      "A watch configurator where every model is generated procedurally in the browser and priced by a server-authoritative .NET API. Built to prove I can own a product end to end: interface design, rendering, API, infra, QA.",
     facts: [
       { label: "Role", value: "Personal project, built end to end" },
       { label: "Frontend", value: "Next.js 16, React Three Fiber v9" },
@@ -53,6 +60,66 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       "Product configurators normally ship megabytes of GLB models and textures per variant. For a watch with eight editions and thousands of option combinations that means either a huge download or a server rendering farm. Neither is acceptable on a free hosting tier.",
       "The constraint I set myself: zero static 3D assets, a real pricing backend, and the whole thing deployed on free tiers with a proper CI pipeline.",
     ],
+    design: {
+      note: "The watch had to stay the hero while seven groups of options, a running price and an order summary shared the screen.",
+      shots: [
+        {
+          src: "/work/chronos-design-before.jpg",
+          alt: "Early Chronos layout: the option panel floats in a rounded card and a close-up of the dial runs underneath the logo",
+          label: "Before",
+          caption: "Floating option card. The camera had to be offset so the panel didn't cover the watch.",
+        },
+        {
+          src: "/work/chronos-3d.jpg",
+          alt: "Current Chronos layout: the watch centred on its own stage, with a full-height option rail on the right and the model name across the foot",
+          label: "After",
+          caption: "A dedicated stage beside a fixed 400px rail. The watch is always centred and every option has a fixed home.",
+          accent: true,
+        },
+        {
+          src: "/work/chronos-design-collection.jpg",
+          alt: "Chronos collection page: a grid of watch editions with names, one-line descriptions and prices",
+          label: "Entry point",
+          caption: "Eight curated editions, so nobody starts from a blank configurator. Each card opens the atelier with that design loaded.",
+        },
+        {
+          src: "/work/chronos-design-order.jpg",
+          alt: "Chronos order summary: every part itemised with its price, a reservation confirmation and a server-verified total",
+          label: "Order summary",
+          caption: "Every part itemised, with the total marked once the server has verified it.",
+        },
+      ],
+      changes: [
+        {
+          title: "One stage, one rail",
+          problem: "A floating panel competed with the watch, and keeping both visible needed a camera offset for each screen size.",
+          change: "Split the page into a stage and a fixed rail on desktop, and a stage over a bottom sheet on mobile. The layout does the framing, so the offset was deleted.",
+        },
+        {
+          title: "Accents that react to the dial",
+          problem: "Polished steel markers and hands disappeared against the ivory dial.",
+          change: "Markers and hands now switch to dark rhodium on the white dial, while rose gold keeps its warmth on any dial.",
+        },
+        {
+          title: "A way back",
+          problem: "Once someone had rotated, zoomed or focused on a part, there was no obvious route to the starting view.",
+          change: "A Reset View control appears only after the camera has moved, then glides it home.",
+        },
+        {
+          title: "Swatches that show the material",
+          problem: "A flat colour dot can't tell steel from titanium, or a sunburst dial from a matte one.",
+          change: "Swatches are small previews of each finish. The selected name sits beside the group label and paid options show their price difference.",
+        },
+      ],
+      states: [
+        { title: "Loading", body: "A branded veil covers only the stage. The option rail and price are already on the page while the 3D scene loads." },
+        { title: "First run", body: "One hint explains rotate, zoom and inspect, with touch wording on mobile. It retires on the first interaction." },
+        { title: "Verifying", body: "The price updates instantly, then the order summary moves from \"verifying\" to \"server-verified\" without the total flashing." },
+        { title: "Error and success", body: "A failed reservation says so in the summary and keeps the design. A successful one shows an order number." },
+        { title: "Keyboard", body: "Options are radio groups with arrow-key movement and visible focus. Escape closes the summary and returns focus to where it was." },
+        { title: "Reduced motion", body: "The price count-up, entrance, idle float and settle pulse all switch off when the system asks for less motion." },
+      ],
+    },
     decisions: [
       {
         title: "Procedural geometry instead of model files",
@@ -112,8 +179,6 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
         "Titanium cases produced giant white orbs at certain camera angles. The cause was high anisotropy on a curved metal: the specular lobe created HDR spikes, and the bloom pass smeared them into blobs.",
         "Fix: cap anisotropy on curved case metals and keep the bloom threshold above the specular peak. The QA harness now shoots the angles that triggered it on every run.",
       ],
-      before: "Before: bloom orb on titanium",
-      after: "After: clean titanium",
     },
     results: [
       { value: "0 KB", label: "3D assets downloaded" },

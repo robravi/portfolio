@@ -7,7 +7,7 @@ export default function Hero() {
       id="top"
       className="rule-b px-5 pt-10 pb-8 md:px-10 md:pt-20 md:pb-14 flex flex-col gap-6 md:gap-10"
     >
-      <h1 className="display text-[15.5vw] leading-[0.86] md:text-[140px] tracking-[-0.05em]">
+      <h1 className="display text-[calc((100vw-40px)/6.4)] leading-[0.86] md:text-[min(140px,calc((100vw-80px)/6.4))] tracking-[-0.05em]">
         {PERSONAL.firstName}
         <br />
         <span className="outline-text">{PERSONAL.middleName}</span>

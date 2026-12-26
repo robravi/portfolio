@@ -1,7 +1,8 @@
 /**
  * Single source of truth for site copy.
  * Every claim here must be traceable to public/Ramendra_Kumar_Ravi-Resume.pdf
- * or to the live project itself. No invented metrics.
+ * or to the live project itself. Design claims (DESIGN, and the redesign counts)
+ * come from the Dec 2026 Design Engineer resume. No invented metrics.
  */
 
 export const SITE_URL = "https://portfolio-ramendra-ravi.vercel.app";
@@ -11,11 +12,11 @@ export const PERSONAL = {
   firstName: "Ramendra",
   middleName: "Kumar",
   lastName: "Ravi",
-  role: "Full Stack Developer",
+  role: "Full Stack Engineer",
   company: "GAINSERV Infotech",
-  tagline: "Full Stack Developer at GAINSERV Infotech · Open to remote & relocation",
+  tagline: "Full Stack Engineer · Frontend · Product design · Open to remote & relocation",
   summary:
-    "Two years shipping customer-facing SaaS features end to end: React and Next.js on the front, C#/.NET and PostgreSQL behind it, CI/CD on GitHub Actions and Azure DevOps.",
+    "2.5+ years building multi-tenant SaaS products end to end. I design the interface, ship it in React and Next.js, and build the C#/ASP.NET Core APIs and PostgreSQL behind it.",
   email: "robravi.ravi@gmail.com",
   phone: "+91 70799 74130",
   linkedin: "https://www.linkedin.com/in/ramendra-kumar-ravi/",
@@ -27,41 +28,56 @@ export const PERSONAL = {
 
 /** Work-first stat bar. Every value is on the resume or measurable on a live project. */
 export const METRICS = [
-  { value: "2+", label: "Years shipping SaaS · at work" },
-  { value: "20+", label: "Reusable React components · team standard", accent: true },
+  { value: "2.5+", label: "Years building SaaS · at work" },
+  { value: "120+", label: "Pull requests merged · since Apr 2026", accent: true },
+  { value: "8", label: "Product areas redesigned · designed & shipped" },
   { value: "94 / 100", label: "Lighthouse mobile / desktop · AI Resume Analyzer" },
-  { value: "0 KB", label: "3D assets · Chronos (personal)" },
 ];
 
 export const EXPERIENCE = [
   {
-    role: "Full Stack Developer",
+    role: "Full Stack Engineer",
     company: "GAINSERV Infotech Pvt. Ltd.",
-    period: "Sep 2024 — Present",
-    start: "2024-09",
-    context: "Multi-tenant B2B SaaS · Surat, India",
+    period: "Apr 2026 — Present",
+    start: "2026-04",
+    context: "Multi-tenant SaaS platform that governs AI coding agents",
     location: "Surat, India",
     stack: [
-      "Next.js",
+      "Next.js 16",
       "React 19",
       "TypeScript",
+      "Tailwind CSS",
       "Angular",
-      "C# / .NET",
+      "ASP.NET Core",
       "PostgreSQL",
-      "Nx",
-      "GitHub Actions",
-      "Azure DevOps",
+      "TimescaleDB",
+      "OpenTelemetry",
     ],
     highlights: [
-      "Own feature modules in the multi-tenant Next.js SaaS dashboard: billing, SSO, integrations, and team and role management. App Router, React 19, Tailwind.",
-      "Architected Auth.js/OIDC session handling with protected routes at edge middleware, plus two-way login isolation between the admin panel and tenant dashboard via OpenIddict.",
-      "Build and maintain the shared React component library with design tokens in an Nx monorepo, with a Next.js design-system docs site. Replaced duplicated per-app UI code.",
-      "Eliminated redundant API calls on data-heavy screens with TanStack Query caching and request deduplication, tracked through Lighthouse and Core Web Vitals.",
-      "Design and ship C#/.NET REST APIs over PostgreSQL, with GraphQL endpoints and async job workflows on Redis and RabbitMQ/Bull that power AI-driven product features.",
-      "Own the BYOK (bring-your-own-key) AI configuration module in the Angular admin panel: lazy-loaded standalone component, reactive forms, RxJS debounced search, paginated provider and model catalogs.",
-      "Build and maintain CI/CD across GitHub Actions and Azure DevOps, and own production triage from diagnosis to the deployed fix.",
+      "Built the token and cost telemetry pipeline for AI coding agents (Claude Code, Codex, Gemini, Copilot): a dedicated ingestion queue and worker, idempotent PostgreSQL writes into a TimescaleDB hypertable, spend APIs and Recharts dashboards.",
+      "Designed and shipped redesigns of 8 dashboard areas in React 19, TanStack Query and Tailwind design tokens, and moved 18 tables to a shared numbered pagination.",
+      "Delivered a software bill of materials (SBOM) feature across 3 codebases: CLI outbox, API snapshots, a daily worker that enriches vulnerability advisories and licences, and the dashboard.",
+      "Integrated 6 third-party systems: Slack, Jira, Microsoft Teams, Zendesk, GitHub and Azure DevOps, including GitHub OAuth login over OpenIddict and a 4-step connect wizard.",
+      "Hardened security and observability: shared Serilog setup that redacts secrets on all 5 service hosts, OpenTelemetry log export, config-driven admin seeding and a path-traversal fix.",
+      "Built the BYOK (bring-your-own-key) AI configuration module in C# and Angular, plus a Model Pricing admin page that updates LLM pricing without a deploy. Repaired 37 failing EF Core tests that kept CI red.",
     ],
     lead: true,
+  },
+  {
+    role: "Associate Full Stack Developer",
+    company: "GAINSERV Infotech Pvt. Ltd.",
+    period: "Sep 2024 — Mar 2026",
+    start: "2024-09",
+    context: "Product analytics SaaS: session replay, heatmaps, funnels, surveys, A/B testing",
+    location: "Surat, India",
+    stack: ["React", "Redux Toolkit", "Node.js", "Jest"],
+    highlights: [
+      "Built A/B testing reports: an all-experiments dashboard and per-experiment variant comparison by goal type in React and Redux Toolkit, with Node.js list APIs behind them.",
+      "Introduced Jest and React Testing Library to the main frontend app, with unit tests across Redux slices, authentication flows and shared components.",
+      "Resolved penetration-test and static-analysis findings: insecure randomness, incomplete sanitisation and polynomial ReDoS.",
+      "Removed duplicate API calls and a race condition on report screens.",
+    ],
+    lead: false,
   },
   {
     role: "Web Development Intern",
@@ -72,12 +88,62 @@ export const EXPERIENCE = [
     location: "Surat, India",
     stack: ["React", "JavaScript", "CSS"],
     highlights: [
-      "Built 20+ reusable React components and UI patterns adopted as the team's standard building blocks.",
-      "Authored the frontend architecture and onboarding documentation for the monorepo codebase.",
+      "Built 20+ reusable React components adopted as the team's standard building blocks.",
+      "Wrote the frontend architecture and onboarding documentation for the monorepo.",
     ],
     lead: false,
   },
 ];
+
+export const DESIGN = {
+  caseStudy: { label: "Design case study: Chronos 3D", href: "/work/chronos-3d#design" },
+  intro:
+    "I design product interfaces as well as build them, with a focus on the states most designs skip: loading, empty, error, first-run and permission-based views.",
+  items: [
+    {
+      value: "~25",
+      title: "Interactive design boards",
+      body: "Prototyped layout options, edge cases and every loading, empty, error and first-run state, then took them to cross-functional design reviews before coding.",
+    },
+    {
+      value: "8",
+      title: "Redesigns in production",
+      body: "Code Review, Code Health, Impact, Guardrails, Team & Roles, Sources, Agents and Memory, shipped in React 19, TypeScript and Tailwind CSS.",
+    },
+    {
+      value: "18",
+      title: "Tables on one component",
+      body: "A shared pagination and table footer that fixed pagers vanishing during loads, empty pages when lists shrank, and duplicate ARIA landmarks.",
+    },
+    {
+      value: "8",
+      title: "Areas moved to design tokens",
+      body: "Settings and admin screens taken from hardcoded colours to semantic tokens, with skeleton loading in place of spinners.",
+    },
+    {
+      value: "78",
+      title: "Frames documenting the product",
+      body: "An \"as built\" design canvas across 10 pages, including how each screen changes by role, so design and engineering share one reference.",
+    },
+    {
+      value: "3",
+      title: "Ways to read LLM spend",
+      body: "Data views by model, agent and developer in Recharts, alongside a dependencies dashboard with licence breakdown.",
+    },
+  ],
+  skills: [
+    "UI/UX",
+    "Interaction design",
+    "Visual design",
+    "Prototyping",
+    "Wireframes",
+    "Design systems",
+    "Design tokens",
+    "UX writing",
+    "Data visualisation",
+    "WCAG accessibility",
+  ],
+};
 
 export type Project = {
   slug: string;
@@ -172,17 +238,17 @@ export const PROJECTS: Project[] = [
 
 export const ABOUT = {
   paragraphs: [
-    "I'm Ramendra, a full stack developer at GAINSERV Infotech. I own feature modules across a multi-tenant SaaS dashboard: billing, SSO, integrations, team and role management, and the AI configuration module. Next.js and React on the front, C#/.NET and PostgreSQL behind it.",
-    "I like owning a feature from component architecture and state management through API design and deployment. The work I'm proudest of is unglamorous: a shared component library that replaced duplicated UI across apps, auth that isolates tenants properly, and a 3D configurator that ships no 3D assets.",
-    "I ship daily with agentic AI tooling inside a normal review-and-test workflow. Looking next for a product team where frontend quality is a feature, not an afterthought.",
+    "I'm Ramendra, a full stack engineer at GAINSERV Infotech. I work on a multi-tenant SaaS platform that governs AI coding agents: cost telemetry, software bills of materials, third-party integrations, and much of the customer dashboard.",
+    "I like owning a feature from the first design board to the deployed API. That means prototyping the options, settling the loading, empty and error states, building it in React and Next.js, and writing the C#/ASP.NET Core and PostgreSQL behind it.",
+    "I work daily with agentic AI tooling inside a normal review-and-test workflow. I'm open to full stack, frontend and design engineering roles on a product team that cares about how things look and how they hold up.",
   ],
   facts: ["Surat, India", "Open to remote & relocation worldwide"],
 };
 
 export const PROCESS = [
   {
-    title: "Monorepo",
-    body: "Nx workspace with a shared component library, design tokens and a docs site consumed by every product app.",
+    title: "Prototype first",
+    body: "Interactive design boards compare layouts and cover every state, reviewed before any production code.",
   },
   {
     title: "Tests gate merges",
@@ -201,34 +267,55 @@ export const PROCESS = [
 export const TOOLS: { group: string; items: string[]; highlight?: string[] }[] = [
   {
     group: "Languages",
-    items: ["TypeScript", "JavaScript (ES6+)", "C#", "HTML5", "CSS3"],
+    items: ["TypeScript", "JavaScript (ES6+)", "C#", "SQL", "HTML5", "CSS3"],
     highlight: ["TypeScript", "C#"],
   },
   {
     group: "Frontend",
     items: [
-      "React",
-      "Next.js",
+      "React 19",
+      "Next.js 16",
       "Angular",
       "Tailwind CSS",
       "TanStack Query",
-      "Zustand",
       "Redux Toolkit",
-      "WCAG accessibility",
+      "Zustand",
+      "Recharts",
+      "React Three Fiber",
+      "Framer Motion",
+      "Auth.js",
     ],
-    highlight: ["React", "Next.js"],
+    highlight: ["React 19", "Next.js 16"],
   },
   {
     group: "Backend & data",
-    items: [".NET", "Node.js", "Express", "REST", "GraphQL", "PostgreSQL", "Redis", "RabbitMQ / Bull"],
+    items: [
+      "ASP.NET Core (.NET 10)",
+      "ABP Framework",
+      "Node.js",
+      "Express",
+      "REST",
+      "GraphQL",
+      "OAuth 2.0 / OIDC",
+      "Hangfire",
+      "PostgreSQL",
+      "TimescaleDB",
+      "Redis",
+      "RabbitMQ / Bull",
+    ],
+    highlight: ["ASP.NET Core (.NET 10)"],
   },
   {
-    group: "Testing",
-    items: ["Jest", "Vitest", "React Testing Library", "xUnit"],
+    group: "Testing & observability",
+    items: ["xUnit", "Vitest", "Jest", "React Testing Library", "Serilog", "OpenTelemetry", "SigNoz"],
   },
   {
-    group: "AI & tooling",
-    items: ["Claude Code", "Codex", "LLM APIs (Groq)", "Azure DevOps", "GitHub Actions", "Docker", "Nx", "Git"],
+    group: "Cloud & DevOps",
+    items: ["AWS (EKS, ECR)", "Docker", "Kubernetes / Helm", "GitHub Actions", "Azure DevOps", "Nx", "Turborepo", "Git"],
+  },
+  {
+    group: "AI engineering",
+    items: ["Claude Code", "MCP", "LLM cost telemetry", "BYOK provider config", "LLM APIs (Groq)"],
   },
 ];
 
@@ -239,6 +326,7 @@ export const EDUCATION = {
 
 export const NAV = [
   { label: "Experience", href: "/#experience" },
+  { label: "Design", href: "/#design" },
   { label: "Work", href: "/#work" },
   { label: "About", href: "/#about" },
 ];
