@@ -6,8 +6,11 @@ import { PROJECTS } from "@/lib/constants";
 import { CASE_STUDIES } from "@/lib/case-studies";
 import ArrowIcon from "@/components/ArrowIcon";
 import SideHeading from "@/components/SideHeading";
+import DesignStory from "@/components/work/DesignStory";
 
 type Params = { slug: string };
+
+const section = (n: number) => String(n).padStart(2, "0");
 
 export function generateStaticParams(): Params[] {
   return PROJECTS.map((p) => ({ slug: p.slug }));
@@ -144,11 +147,14 @@ export default async function WorkPage({ params }: { params: Promise<Params> }) 
             </div>
           </section>
 
-          {/* 02 Decisions */}
+          {/* 02 Design (optional; later sections renumber around it) */}
+          {study.design && <DesignStory design={study.design} number={section(2)} />}
+
+          {/* Decisions */}
           <section className="rule-b grid grid-cols-1 md:grid-cols-12">
             <SideHeading
-              number="02"
-              lines={["Key", "decisions"]}
+              number={section(study.design ? 3 : 2)}
+              lines={["Engineering", "decisions"]}
               note="Three choices that shaped the build, each with the trade-off it carried."
             />
             <div className="md:col-span-8 flex flex-col">
@@ -172,9 +178,9 @@ export default async function WorkPage({ params }: { params: Promise<Params> }) 
             </div>
           </section>
 
-          {/* 03 Architecture */}
+          {/* Architecture */}
           <section className="rule-b grid grid-cols-1 md:grid-cols-12">
-            <SideHeading number="03" lines={["Archi-", "tecture"]} />
+            <SideHeading number={section(study.design ? 4 : 3)} lines={["Archi-", "tecture"]} />
             <div className="md:col-span-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3">
               {study.architecture.map((cell, i) => (
                 <div
@@ -197,29 +203,19 @@ export default async function WorkPage({ params }: { params: Promise<Params> }) 
             </div>
           </section>
 
-          {/* 04 Bug */}
+          {/* Bug */}
           {study.bug && (
             <section className="rule-b grid grid-cols-1 md:grid-cols-12">
-              <SideHeading number="04" lines={["The bug", "worth", "telling"]} />
-              <div className="md:col-span-8 px-5 pb-8 md:p-12 grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 md:items-start">
-                <div className="flex flex-col gap-4 text-base leading-relaxed text-soft">
-                  {study.bug.body.map((p) => (
-                    <p key={p.slice(0, 24)}>{p}</p>
-                  ))}
-                </div>
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="aspect-square bg-panel border border-paper flex items-center justify-center label text-[11px] text-dim text-center p-3">
-                    {study.bug.before}
-                  </div>
-                  <div className="aspect-square bg-panel border border-lime flex items-center justify-center label text-[11px] text-dim text-center p-3">
-                    {study.bug.after}
-                  </div>
-                </div>
+              <SideHeading number={section(study.design ? 5 : 4)} lines={["The bug", "worth", "telling"]} />
+              <div className="md:col-span-8 px-5 pb-8 md:p-12 flex flex-col gap-5 text-base md:text-[17px] leading-relaxed text-soft max-w-[720px]">
+                {study.bug.body.map((p) => (
+                  <p key={p.slice(0, 24)}>{p}</p>
+                ))}
               </div>
             </section>
           )}
 
-          {/* 05 Results */}
+          {/* Results */}
           <section aria-label="Results" className="rule-b grid grid-cols-2 md:grid-cols-4">
             {study.results.map((r, i) => (
               <div

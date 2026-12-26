@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { DESIGN } from "@/lib/constants";
 import SideHeading from "@/components/SideHeading";
 
@@ -29,6 +30,12 @@ export default function Design() {
             </li>
           ))}
         </ul>
+        <Link
+          href={DESIGN.caseStudy.href}
+          className="row-link rule-t mt-auto px-5 py-5 md:px-10 md:py-6 label text-xs md:text-[13px] text-lime no-underline hover:text-paper"
+        >
+          {DESIGN.caseStudy.label} →
+        </Link>
       </div>
     </section>
   );

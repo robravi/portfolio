@@ -96,6 +96,7 @@ export const EXPERIENCE = [
 ];
 
 export const DESIGN = {
+  caseStudy: { label: "Design case study: Chronos 3D", href: "/work/chronos-3d#design" },
   intro:
     "I design product interfaces as well as build them, with a focus on the states most designs skip: loading, empty, error, first-run and permission-based views.",
   items: [
